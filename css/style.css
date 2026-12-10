@@ -68,13 +68,6 @@ body {
 .summary { font-size: 13px; color: var(--muted); }
 .summary span { font-weight: 700; color: var(--don); font-size: 15px; }
 
-.news { border-bottom: 1px solid var(--line); font-size: 13px; }
-.news summary { padding: 8px 14px; cursor: pointer; font-weight: 700; color: var(--don-dark); }
-.news ul { list-style: none; margin: 0; padding: 0 14px 10px; }
-.news li { padding: 4px 0; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
-.news li.clickable { cursor: pointer; }
-.news li.clickable:hover .n-name { text-decoration: underline; }
-.news .n-date { color: var(--muted); font-size: 12px; }
 .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; color: #fff; white-space: nowrap; }
 .tag.new { background: var(--ka); }
 .tag.closing { background: var(--warn); }
@@ -222,3 +215,73 @@ body {
   .actions { margin-left: auto; }
   .actions .only-mobile { margin-left: 0; }
 }
+
+/* ベントメニュー（ヘッダー左） */
+.bento { position: relative; display: flex; }
+.bento-btn {
+  width: 34px; height: 34px; border: none; border-radius: 8px; padding: 0;
+  background: transparent; color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+}
+.bento-btn:hover, .bento-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .2); }
+.bento-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 1300;
+  min-width: 240px; padding: 8px; background: var(--panel); color: var(--text);
+  border-radius: 12px; box-shadow: 0 6px 24px rgba(60, 30, 10, .25);
+}
+.bento-menu[hidden] { display: none; }
+.bento-item {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border: none; border-radius: 8px; background: none;
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--text); text-align: left; cursor: pointer;
+}
+.bento-item:hover, .bento-item:focus-visible { background: var(--chip); }
+.bento-ico { font-size: 18px; }
+.bento-label { flex: 1; }
+.bento-badge {
+  min-width: 20px; padding: 1px 6px; border-radius: 999px;
+  background: var(--don); color: #fff; font-size: 12px; text-align: center;
+}
+.bento-badge[hidden] { display: none; }
+
+/* 新規設置・閉店情報（ベントメニューから開く） */
+.news-panel {
+  position: fixed; inset: 0; z-index: 1400;
+  background: rgba(30, 15, 5, .35);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: calc(64px + env(safe-area-inset-top)) 16px 16px;
+}
+.news-panel[hidden] { display: none; }
+.news-box {
+  width: 100%; max-width: 460px; max-height: 100%; overflow: auto;
+  background: var(--panel); border-radius: 14px; box-shadow: var(--shadow);
+}
+.news-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--panel);
+}
+.news-head h2 { margin: 0; font-size: 16px; color: var(--don-dark); }
+.news-close {
+  width: 30px; height: 30px; border: none; border-radius: 50%;
+  background: var(--chip); color: var(--text); font-size: 18px; cursor: pointer;
+}
+.news-list { list-style: none; margin: 0; padding: 8px 14px 14px; font-size: 14px; }
+.news-list li { padding: 8px 0; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.news-list li:last-child { border-bottom: none; }
+.news-list li.clickable { cursor: pointer; }
+.news-list li.clickable:hover .n-name { text-decoration: underline; }
+.news-list .n-name { font-weight: 700; }
+.news-list .n-date { color: var(--muted); font-size: 12px; }
+.news-list li.empty { color: var(--muted); }
+
+/* 周辺検索（絞り込み欄の一番上） */
+.nearby-btn {
+  width: 100%; margin-bottom: 10px; padding: 9px 12px;
+  border: none; border-radius: 999px; background: var(--don); color: #fff;
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.nearby-btn:hover { background: var(--don-dark); }
+.nearby-btn:disabled { cursor: progress; }
+.nearby-btn.busy { animation: locate-pulse 1s ease-in-out infinite; }
+.tag.closed { background: var(--muted); }

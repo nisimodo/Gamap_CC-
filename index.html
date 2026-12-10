@@ -22,6 +22,18 @@
 <body>
   <header class="topbar">
     <div class="brand">
+      <div class="bento">
+        <button id="bentoBtn" class="bento-btn" type="button" aria-label="メニュー" aria-haspopup="true" aria-expanded="false" aria-controls="bentoMenu">
+          <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="4" height="4" rx="1"/><rect x="7" y="1" width="4" height="4" rx="1"/><rect x="13" y="1" width="4" height="4" rx="1"/><rect x="1" y="7" width="4" height="4" rx="1"/><rect x="7" y="7" width="4" height="4" rx="1"/><rect x="13" y="7" width="4" height="4" rx="1"/><rect x="1" y="13" width="4" height="4" rx="1"/><rect x="7" y="13" width="4" height="4" rx="1"/><rect x="13" y="13" width="4" height="4" rx="1"/></g></svg>
+        </button>
+        <div id="bentoMenu" class="bento-menu" role="menu" hidden>
+          <button id="openNews" class="bento-item" type="button" role="menuitem">
+            <span class="bento-ico" aria-hidden="true">📢</span>
+            <span class="bento-label">新規設置・閉店情報</span>
+            <span id="newsCount" class="bento-badge" hidden></span>
+          </button>
+        </div>
+      </div>
       <img class="brand-icon" src="icons/icon-192.png" alt="" width="30" height="30">
       <h1>Gamap</h1>
     </div>
@@ -30,7 +42,6 @@
       <button id="qClear" class="search-clear" type="button" aria-label="検索欄をクリア" hidden>×</button>
     </div>
     <div class="actions">
-      <button id="nearby" class="icon-btn" type="button" aria-label="現在地の周辺の店舗を探す">周辺検索</button>
       <button id="toggleSide" class="icon-btn only-mobile" type="button" aria-label="一覧を開く">一覧</button>
     </div>
   </header>
@@ -38,6 +49,7 @@
   <main class="layout">
     <aside id="side" class="side">
       <section class="filters">
+        <button id="nearby" class="nearby-btn" type="button" aria-label="現在地の周辺の店舗を探す">周辺検索</button>
         <div class="row">
           <label>地方
             <select id="region"><option value="">すべて</option></select>
@@ -55,6 +67,17 @@
               <option value="4">4台以上</option>
             </select>
           </label>
+          <label>料金
+            <select id="price">
+              <option value="">指定なし</option>
+              <option value="le100">100円以下</option>
+              <option value="le200">200円以下</option>
+              <option value="ge200">200円以上</option>
+              <option value="unknown">料金不明・その他</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
           <label>表示
             <select id="extra">
               <option value="">すべて</option>
@@ -67,11 +90,6 @@
         <div class="summary"><span id="count">0</span> 店舗 / <span id="unitsTotal">0</span> 台</div>
       </section>
 
-      <details class="news" id="news">
-        <summary>新規設置・閉店情報</summary>
-        <ul id="newsList"></ul>
-      </details>
-
       <div id="placeNote" class="place-note" hidden></div>
       <ul id="list" class="list"></ul>
       <footer class="credit">
@@ -81,6 +99,15 @@
     </aside>
 
     <div id="map" class="map"></div>
+    <div id="newsPanel" class="news-panel" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
+      <div class="news-box">
+        <div class="news-head">
+          <h2 id="newsTitle">新規設置・閉店情報</h2>
+          <button id="newsClose" class="news-close" type="button" aria-label="閉じる">×</button>
+        </div>
+        <ul id="newsList" class="news-list"></ul>
+      </div>
+    </div>
     <button id="locate" class="locate" title="現在地を表示" aria-label="現在地を表示">◎</button>
   </main>
 

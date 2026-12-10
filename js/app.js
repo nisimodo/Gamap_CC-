@@ -97,15 +97,28 @@
   let distances = null;  // 店舗 id → 距離 (km)。地名検索では地点から、ヒットが少ないときはヒットした店舗からの距離
   let distPrefix = "";
   // 地方・都道府県・台数・表示の絞り込み条件に合う店舗（地図に出すピン）
+  // 料金の文字列（「100円」「※200円」など）から 1 プレイの金額を取り出す。「専用ｺｲﾝ」「フリー」「不明」などは null
+  const yenOf = s => {
+    const m = (s.price || "").normalize("NFKC").match(/(\d+)\s*円/);
+    return m ? +m[1] : null;
+  };
+  const priceMatch = (s, price) => {
+    if (!price) return true;
+    const y = yenOf(s);
+    if (price === "unknown") return y === null;
+    if (y === null) return false;
+    return price === "le100" ? y <= 100 : price === "le200" ? y <= 200 : y >= 200;
+  };
   function filteredBase() {
     const region = $("region").value, pref = $("pref").value;
-    const minUnits = +$("units").value, extra = $("extra").value;
+    const minUnits = +$("units").value, price = $("price").value, extra = $("extra").value;
     const base = stores.filter(s =>
       (!region || s.region === region) &&
       (!pref || s.pref === pref) &&
       (!minUnits || unitsOf(s) >= minUnits) &&
+      priceMatch(s, price) &&
       (!extra || (extra === "store" && s.precision === "store") || (extra === "unknown" && isUnknown(s)) || (extra === "closing" && s.closing)));
-    return { base, mapKey: [region, pref, minUnits, extra].join("|") };
+    return { base, mapKey: [region, pref, minUnits, price, extra].join("|") };
   }
 
   function apply(fit) {
@@ -297,7 +310,7 @@
     const m = markers.get(id);
     if (!m) return;
     if (!cluster.hasLayer(m)) {  // フィルタで隠れている場合は条件を解除して表示
-      $("q").value = ""; $("region").value = ""; fillPrefs(); $("units").value = "0"; $("extra").value = "";
+      $("q").value = ""; $("region").value = ""; fillPrefs(); $("units").value = "0"; $("price").value = ""; $("extra").value = "";
       apply(false);
     }
     if (isMobile()) $("side").classList.remove("open");
@@ -338,6 +351,7 @@
   $("region").addEventListener("change", () => { fillPrefs(); apply(true); });
   $("pref").addEventListener("change", () => apply(true));
   $("units").addEventListener("change", () => apply(false));
+  $("price").addEventListener("change", () => apply(false));
   $("extra").addEventListener("change", () => apply(false));
   $("toggleSide").addEventListener("click", () => $("side").classList.toggle("open"));
 
@@ -349,10 +363,30 @@
     return `<li class="${s ? "clickable" : ""}" ${s ? `data-id="${s.id}"` : ""}>
       <span class="tag ${n.type}">${tagText[n.type] || ""}</span>
       <span class="n-name">${esc(n.name)}</span><span class="n-date">${esc(n.area)} ${esc(n.date)}</span></li>`;
-  }).join("") || "<li>なし</li>";
+  }).join("") || '<li class="empty">現在、お知らせはありません</li>';
   $("newsList").addEventListener("click", e => {
     const li = e.target.closest("li[data-id]");
-    if (li) focusStore(+li.dataset.id);
+    if (!li) return;
+    closeNews();
+    focusStore(+li.dataset.id);
+  });
+
+  // ---------- ベントメニュー（ヘッダー左） ----------
+  const bentoBtn = $("bentoBtn"), bentoMenu = $("bentoMenu"), newsPanel = $("newsPanel");
+  const newsTotal = (DATA.news || []).length;
+  if (newsTotal) { $("newsCount").textContent = newsTotal; $("newsCount").hidden = false; }
+  const setMenu = open => { bentoMenu.hidden = !open; bentoBtn.setAttribute("aria-expanded", open); };
+  bentoBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(bentoMenu.hidden); });
+  document.addEventListener("click", e => { if (!bentoMenu.hidden && !e.target.closest(".bento")) setMenu(false); });
+  function openNews() { setMenu(false); newsPanel.hidden = false; $("newsClose").focus(); }
+  function closeNews() { newsPanel.hidden = true; }
+  $("openNews").addEventListener("click", openNews);
+  $("newsClose").addEventListener("click", closeNews);
+  newsPanel.addEventListener("click", e => { if (e.target === newsPanel) closeNews(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!newsPanel.hidden) closeNews();
+    else if (!bentoMenu.hidden) { setMenu(false); bentoBtn.focus(); }
   });
 
   // ---------- 現在地（ブラウザ標準機能。Android アプリ内では端末の位置情報機能を使う） ----------

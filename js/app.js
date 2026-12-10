@@ -120,8 +120,15 @@
       (!extra || (extra === "store" && s.precision === "store") || (extra === "unknown" && isUnknown(s)) || (extra === "closing" && s.closing)));
     return { base, mapKey: [region, pref, minUnits, price, extra].join("|") };
   }
+  // 詳細検索（折りたたみ）の中で条件を指定している数を見出しに出す（閉じていても分かるように）
+  function syncAdvanced() {
+    const n = ["region", "pref", "extra"].filter(id => $(id).value).length;
+    $("advCount").textContent = `${n}件指定中`;
+    $("advCount").hidden = !n;
+  }
 
   function apply(fit) {
+    syncAdvanced();
     const raw = $("q").value.trim();
     const q = norm(raw);
     const { base, mapKey } = filteredBase();

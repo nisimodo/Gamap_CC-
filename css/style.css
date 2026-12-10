@@ -314,3 +314,26 @@ body {
 .apk-btn.primary { background: var(--don); color: #fff; }
 .apk-btn.primary:hover { background: var(--don-dark); }
 .apk-btn.secondary { background: var(--chip); color: var(--text); }
+
+/* 詳細検索（アコーディオン） */
+.advanced { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #fffdf9; }
+.advanced summary {
+  list-style: none; cursor: pointer; padding: 8px 12px;
+  font-size: 13px; font-weight: 700; color: var(--don-dark);
+  display: flex; align-items: center; gap: 8px;
+}
+.advanced summary::-webkit-details-marker { display: none; }
+.advanced summary::after {
+  content: ""; margin-left: auto; width: 7px; height: 7px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); transition: transform .2s;
+}
+.advanced[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.advanced[open] summary { border-bottom: 1px solid var(--line); }
+.advanced .row { padding: 0 10px; }
+.advanced .row:first-of-type { padding-top: 8px; }
+.adv-count {
+  font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  background: var(--don); color: #fff;
+}
+.adv-count[hidden] { display: none; }

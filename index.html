@@ -55,14 +55,6 @@
       <section class="filters">
         <button id="nearby" class="nearby-btn" type="button" aria-label="現在地の周辺の店舗を探す">周辺検索</button>
         <div class="row">
-          <label>地方
-            <select id="region"><option value="">すべて</option></select>
-          </label>
-          <label>都道府県
-            <select id="pref"><option value="">すべて</option></select>
-          </label>
-        </div>
-        <div class="row">
           <label>台数
             <select id="units">
               <option value="0">指定なし</option>
@@ -81,16 +73,27 @@
             </select>
           </label>
         </div>
-        <div class="row">
-          <label>表示
-            <select id="extra">
-              <option value="">すべて</option>
-              <option value="store">位置が正確な店舗のみ</option>
-              <option value="unknown">情報募集中のみ</option>
-              <option value="closing">閉店予定のみ</option>
-            </select>
-          </label>
-        </div>
+        <details id="advanced" class="advanced">
+          <summary>詳細検索<span id="advCount" class="adv-count" hidden></span></summary>
+          <div class="row">
+            <label>地方
+              <select id="region"><option value="">すべて</option></select>
+            </label>
+            <label>都道府県
+              <select id="pref"><option value="">すべて</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label>表示
+              <select id="extra">
+                <option value="">すべて</option>
+                <option value="store">位置が正確な店舗のみ</option>
+                <option value="unknown">情報募集中のみ</option>
+                <option value="closing">閉店予定のみ</option>
+              </select>
+            </label>
+          </div>
+        </details>
         <div class="summary"><span id="count">0</span> 店舗 / <span id="unitsTotal">0</span> 台</div>
       </section>
 

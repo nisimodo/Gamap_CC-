@@ -107,7 +107,7 @@
     const y = yenOf(s);
     if (price === "unknown") return y === null;
     if (y === null) return false;
-    return price === "le100" ? y <= 100 : price === "le200" ? y <= 200 : y >= 200;
+    return price === "le100" ? y <= 100 : price === "101-200" ? y >= 101 && y <= 200 : y >= 201;
   };
   function filteredBase() {
     const region = $("region").value, pref = $("pref").value;

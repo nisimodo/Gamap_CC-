@@ -381,11 +381,36 @@
   function openNews() { setMenu(false); newsPanel.hidden = false; $("newsClose").focus(); }
   function closeNews() { newsPanel.hidden = true; }
   $("openNews").addEventListener("click", openNews);
+
+  // ---------- APK のダウンロード（確認してからダウンロード） ----------
+  const apkPanel = $("apkPanel");
+  const isNativeApp = !!window.Capacitor?.isNativePlatform?.();
+  if (isNativeApp) $("openApk").hidden = true;  // アプリ内では不要（更新はアプリを開いたときに案内する）
+  function openApk() {
+    setMenu(false);
+    apkPanel.hidden = false;
+    $("apkCancel").focus();
+    fetch("apk/version.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(v => {
+      if (!v) return;
+      const size = fetch("apk/gamap.apk", { method: "HEAD", cache: "no-store" })
+        .then(r => +r.headers.get("content-length") || 0).catch(() => 0);
+      size.then(bytes => {
+        $("apkInfo").textContent = `Gamap の Android アプリ（バージョン ${v.versionName}、${v.released} 公開${bytes ? `、約 ${(bytes / 1048576).toFixed(1)} MB` : ""}）をダウンロードします。よろしいですか？`;
+      });
+    }).catch(() => {});
+  }
+  function closeApk() { apkPanel.hidden = true; }
+  $("openApk").addEventListener("click", openApk);
+  $("apkClose").addEventListener("click", closeApk);
+  $("apkCancel").addEventListener("click", closeApk);
+  $("apkDownload").addEventListener("click", () => setTimeout(closeApk, 300));
+  apkPanel.addEventListener("click", e => { if (e.target === apkPanel) closeApk(); });
   $("newsClose").addEventListener("click", closeNews);
   newsPanel.addEventListener("click", e => { if (e.target === newsPanel) closeNews(); });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if (!newsPanel.hidden) closeNews();
+    if (!apkPanel.hidden) closeApk();
+    else if (!newsPanel.hidden) closeNews();
     else if (!bentoMenu.hidden) { setMenu(false); bentoBtn.focus(); }
   });
 
@@ -397,13 +422,17 @@
     if (nativeGeo) nativeGeo.getCurrentPosition(GEO_OPTIONS).then(ok, ng);
     else navigator.geolocation.getCurrentPosition(ok, ng, GEO_OPTIONS);
   }
-  let me, meAccuracy;
+  let me = null;
   // 現在地の青い点（と誤差の円）を表示して、その座標を返す
   function showMe(p) {
     const ll = [p.coords.latitude, p.coords.longitude];
-    if (me) map.removeLayer(me).removeLayer(meAccuracy);
-    meAccuracy = L.circle(ll, { radius: p.coords.accuracy, color: "#2f8fd6", weight: 1, fillOpacity: .08, interactive: false }).addTo(map);
-    me = L.circleMarker(ll, { radius: 8, color: "#fff", weight: 3, fillColor: "#2f8fd6", fillOpacity: 1 }).addTo(map).bindTooltip("現在地");
+    if (me) map.removeLayer(me);
+    // 店舗のピンと同じく画面上の大きさが一定のピン（拡大縮小しても大きさが変わらない）
+    const acc = p.coords.accuracy;
+    me = L.marker(ll, {
+      icon: L.divIcon({ className: "me-icon", html: '<span class="me-pulse"></span><span class="me-dot"></span>', iconSize: [22, 22], iconAnchor: [11, 11] }),
+      keyboard: false, zIndexOffset: 1000,
+    }).addTo(map).bindTooltip(acc ? `現在地（誤差 約${acc >= 1000 ? (acc / 1000).toFixed(1) + "km" : Math.round(acc) + "m"}）` : "現在地");
     return ll;
   }
   // auto: ページを開いたときの自動取得。失敗しても何も表示せず全国表示のままにする

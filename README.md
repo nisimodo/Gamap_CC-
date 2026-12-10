@@ -39,7 +39,7 @@ https://nisimodo.github.io/Gamap_CC-/
 
 **Android** … Chrome で [Gamap](https://nisimodo.github.io/Gamap_CC-/) を開き、右上の「︙」→「アプリをインストール」（または「ホーム画面に追加」）
 
-**Android アプリ（APK）** … [ダウンロードページ](https://nisimodo.github.io/Gamap_CC-/apk/) からインストールできます。アプリは開くたびに最新の画面と店舗データを読み込み、APK の更新が必要なときは案内します。
+**Android アプリ（APK）** … [ダウンロードページ](https://nisimodo.github.io/Gamap_CC-/apk/) か、サイトのヘッダー左のメニューの「Android アプリ（APK）をダウンロード」からインストールできます。アプリは開くたびに最新の画面と店舗データを読み込み、APK の更新が必要なときは案内します。
 
 ## データについて
 

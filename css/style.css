@@ -288,3 +288,29 @@ body {
 
 /* ヘッダー（ベントメニュー）を地図の拡大縮小ボタン（Leaflet の z-index 1000）より手前に出す */
 .topbar { position: relative; z-index: 1250; }
+
+/* 現在地のピン（画面上の大きさは一定） */
+.me-icon { position: relative; }
+.me-dot {
+  position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--ka); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+}
+.me-pulse {
+  position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(47, 143, 214, .35); animation: me-pulse 2s ease-out infinite;
+}
+@keyframes me-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+
+/* APK ダウンロードの確認 */
+.bento-item[hidden] { display: none; }
+.apk-body { padding: 14px; font-size: 14px; line-height: 1.7; }
+.apk-body p { margin: 0 0 10px; }
+.apk-note { color: var(--muted); font-size: 13px; }
+.apk-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+.apk-btn {
+  padding: 9px 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; text-decoration: none; border: none;
+}
+.apk-btn.primary { background: var(--don); color: #fff; }
+.apk-btn.primary:hover { background: var(--don-dark); }
+.apk-btn.secondary { background: var(--chip); color: var(--text); }

@@ -285,3 +285,6 @@ body {
 .nearby-btn:disabled { cursor: progress; }
 .nearby-btn.busy { animation: locate-pulse 1s ease-in-out infinite; }
 .tag.closed { background: var(--muted); }
+
+/* ヘッダー（ベントメニュー）を地図の拡大縮小ボタン（Leaflet の z-index 1000）より手前に出す */
+.topbar { position: relative; z-index: 1250; }

@@ -655,7 +655,10 @@ def main():
             print("  " + x)
 
     news, section = [], ""
-    for row in sheets.get("開店・閉店", []):
+    # シート名は「開店・閉店」だったが、2026年12月から「閉店」になっている
+    news_sheet = next((n for n in ("開店・閉店", "閉店") if n in sheets), None) \
+        or next((n for n in sheets if "閉店" in n or "開店" in n), None)
+    for row in sheets.get(news_sheet, []):
         if len(row) == 1 and row[0]:
             section = {"新規設置店舗": "new", "閉店(撤去)が発表されている店舗": "closing"}.get(row[0], "closed")
             continue
